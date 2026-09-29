@@ -1,0 +1,18 @@
+# 1. الانتقال لمجلد المشروع
+cd path/to/your/project
+
+# 2. تهيئة Git
+git init
+
+# 3. إضافة الملفات وإجراء أول حفظ (Commit)
+git add .
+git commit -m "Initial commit"
+
+# 4. تغيير اسم الفرع الرئيسي إلى main
+git branch -M main
+
+# 5. ربط المجلد المحلي بالمستودع على GitHub (استبدل الرابط برابط مستودعك)
+git remote add origin https://github.com/username/repository-name.git
+
+# 6. رفع الملفات
+git push -u origin main
