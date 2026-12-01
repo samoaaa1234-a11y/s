@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="theme-default">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,8 +15,103 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
-        body { font-family: 'Tajawal', sans-serif; background-color: #f1f5f9; color: #1e293b; font-weight: 700; }
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap');
+        
+        body { font-family: 'Tajawal', sans-serif; background-color: #f1f5f9; color: #1e293b; font-weight: 700; transition: background-color 0.4s ease, color 0.4s ease; }
+        
+        /* نمط الزخرفة الإسلامية والأرابيسك SVG */
+        .bg-islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d97706' fill-opacity='0.07' fill-rule='evenodd'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zM0 40h40v40H0V40zm40-40h40v40H40V0zM20 10l10 10-10 10-10-10 10-10zm40 0l10 10-10 10-10-10 10-10zM20 50l10 10-10 10-10-10 10-10zm40 0l10 10-10 10-10-10 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* ---------------------------------------------------- */
+        /*  تنسيقات الثيمات الإسلامية المخصصة (Islamic Themes)   */
+        /* ---------------------------------------------------- */
+
+        /* 1. الثيم الأندلسي الملكي (Andalusian Royal Theme) */
+        html.theme-andalusian body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 15-15 15-15-15L30 0zm0 30l15 15-15 15-15-15 15-15z' fill='%23fbbf24' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+        html.theme-andalusian .bg-royal-header {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 40%, #0f172a 100%);
+            border-bottom: 2px solid #f59e0b;
+        }
+        html.theme-andalusian .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        html.theme-andalusian input, html.theme-andalusian select, html.theme-andalusian textarea {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+        }
+        html.theme-andalusian .bg-slate-50, html.theme-andalusian .bg-slate-100 {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        html.theme-andalusian .text-slate-900, html.theme-andalusian .text-slate-800, html.theme-andalusian .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+
+        /* 2. الثيم الزمردي الإسلامي (Emerald Islamic Theme) */
+        html.theme-emerald body {
+            background-color: #062319;
+            color: #f0fdf4;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2334d399' fill-opacity='0.06'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zM0 40h40v40H0V40zm40-40h40v40H40V0z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        html.theme-emerald .bg-royal-header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #065f46 100%);
+            border-bottom: 2px solid #10b981;
+        }
+        html.theme-emerald .bg-white {
+            background-color: #0f392b !important;
+            color: #f0fdf4 !important;
+            border-color: #1a533f !important;
+        }
+        html.theme-emerald input, html.theme-emerald select, html.theme-emerald textarea {
+            background-color: #062319 !important;
+            color: #ecfdf5 !important;
+            border-color: #059669 !important;
+        }
+        html.theme-emerald .bg-slate-50, html.theme-emerald .bg-slate-100 {
+            background-color: #092e22 !important;
+            color: #d1fae5 !important;
+        }
+        html.theme-emerald .text-slate-900, html.theme-emerald .text-slate-800, html.theme-emerald .text-slate-700 {
+            color: #ecfdf5 !important;
+        }
+
+        /* 3. الثيم الذهبي الملكي (Royal Gold Arabesque Theme) */
+        html.theme-gold body {
+            background-color: #1a160d;
+            color: #fffbe3;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 15-15 15-15-15L30 0zm0 30l15 15-15 15-15-15 15-15z' fill='%23f59e0b' fill-opacity='0.08'/%3E%3C/svg%3E");
+        }
+        html.theme-gold .bg-royal-header {
+            background: linear-gradient(135deg, #451a03 0%, #78350f 50%, #b45309 100%);
+            border-bottom: 2px solid #fbbf24;
+        }
+        html.theme-gold .bg-white {
+            background-color: #2a2215 !important;
+            color: #fef3c7 !important;
+            border-color: #45331d !important;
+        }
+        html.theme-gold input, html.theme-gold select, html.theme-gold textarea {
+            background-color: #1a160d !important;
+            color: #fef3c7 !important;
+            border-color: #b45309 !important;
+        }
+        html.theme-gold .bg-slate-50, html.theme-gold .bg-slate-100 {
+            background-color: #211b11 !important;
+            color: #fde68a !important;
+        }
+        html.theme-gold .text-slate-900, html.theme-gold .text-slate-800, html.theme-gold .text-slate-700 {
+            color: #fef3c7 !important;
+        }
+
         .bg-royal-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%); }
         .shadow-custom { box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.08), 0 8px 10px -6px rgba(30, 58, 138, 0.03); }
         input[type=number]::-webkit-inner-spin-button, 
@@ -68,8 +163,9 @@
         @media print {
             .no-print { display: none !important; }
             .print-only { display: block !important; }
-            body { background: white; font-size: 8pt; padding-bottom: 0 !important; }
+            body { background: white !important; font-size: 8pt; padding-bottom: 0 !important; color: black !important; }
             .shadow-custom { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+            .bg-white { background: white !important; color: black !important; }
         }
     </style>
     
@@ -96,7 +192,7 @@
         })();
     </script>
 </head>
-<body class="min-h-screen pb-24" onclick="closeAllDropdowns(event)">
+<body class="min-h-screen pb-24 bg-islamic-pattern" onclick="closeAllDropdowns(event)">
 
     <div id="globalBackToPlatformBtn" class="fixed top-4 right-4 z-50 hidden no-print">
         <a href="./" onclick="backToPlatform(event)" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-amber-300 rounded-xl text-xs font-black shadow-2xl border border-slate-700 flex items-center gap-2 transition transform hover:scale-105">
@@ -107,25 +203,66 @@
     <div id="mainNavbar" class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 no-print">
         <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
             <div class="flex items-center gap-2 font-black text-amber-400 text-sm md:text-base">
-                <i class="fas fa-graduation-cap text-lg"></i>
+                <i class="fas fa-mosque text-lg"></i>
                 <span>ثانوية الأمير عبدالمجيد بن عبدالعزيز</span>
             </div>
-            <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-black">
-                <button id="btnNavTeacher" onclick="switchMode('teacher')" class="px-4 py-1.5 rounded-lg bg-blue-700 text-white transition flex items-center gap-2">
-                    <i class="fas fa-chalkboard-teacher"></i> لوحة المعلم
-                </button>
-                <button id="btnNavStudent" onclick="switchMode('student')" class="px-4 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-2">
-                    <i class="fas fa-user-graduate"></i> بوابة الطالب المستقلة
-                </button>
+
+            <!-- أزرار اختيار الثيمات والوضع -->
+            <div class="flex items-center gap-3">
+                <!-- قائمة تبديل الثيمات الإسلامية -->
+                <div class="relative inline-block text-right">
+                    <button onclick="toggleDropdown('themeDropdown', event)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-xl text-xs font-black border border-slate-700 flex items-center gap-1.5 transition">
+                        <i class="fas fa-palette text-amber-400"></i>
+                        <span id="currentThemeLabel">الثيم الإسلامي</span>
+                        <i class="fas fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div id="themeDropdown" class="hidden absolute left-0 mt-2 w-52 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl z-50 py-2 font-black">
+                        <div class="px-3 py-1 text-[10px] text-amber-400 border-b border-slate-800 mb-1">اختر المظهر الإسلامي:</div>
+                        <button onclick="changeTheme('default')" class="w-full text-right px-4 py-2 text-xs text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+                            <span><i class="fas fa-desktop text-blue-400 ml-2"></i> الكلاسيكي الأزرق</span>
+                            <i id="check_default" class="fas fa-check text-amber-400 hidden"></i>
+                        </button>
+                        <button onclick="changeTheme('andalusian')" class="w-full text-right px-4 py-2 text-xs text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+                            <span><i class="fas fa-mosque text-amber-400 ml-2"></i> الأندلسي الملكي</span>
+                            <i id="check_andalusian" class="fas fa-check text-amber-400 hidden"></i>
+                        </button>
+                        <button onclick="changeTheme('emerald')" class="w-full text-right px-4 py-2 text-xs text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+                            <span><i class="fas fa-gem text-emerald-400 ml-2"></i> الزمردي الإسلامي</span>
+                            <i id="check_emerald" class="fas fa-check text-amber-400 hidden"></i>
+                        </button>
+                        <button onclick="changeTheme('gold')" class="w-full text-right px-4 py-2 text-xs text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+                            <span><i class="fas fa-sun text-amber-300 ml-2"></i> الذهبي الأرابيسك</span>
+                            <i id="check_gold" class="fas fa-check text-amber-400 hidden"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-black">
+                    <button id="btnNavTeacher" onclick="switchMode('teacher')" class="px-4 py-1.5 rounded-lg bg-blue-700 text-white transition flex items-center gap-2">
+                        <i class="fas fa-chalkboard-teacher"></i> لوحة المعلم
+                    </button>
+                    <button id="btnNavStudent" onclick="switchMode('student')" class="px-4 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-2">
+                        <i class="fas fa-user-graduate"></i> بوابة الطالب المستقلة
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <header id="mainHeaderBanner" class="bg-royal-header text-white py-8 px-4 shadow-lg no-print">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <header id="mainHeaderBanner" class="bg-royal-header text-white py-8 px-4 shadow-lg no-print relative overflow-hidden">
+        <!-- زخارف جانبية أندلسية خلف الهيدر -->
+        <div class="absolute -left-10 -top-10 text-amber-400/10 text-9xl pointer-events-none select-none">
+            <i class="fas fa-kaaba"></i>
+        </div>
+        <div class="absolute -right-10 -bottom-10 text-amber-400/10 text-9xl pointer-events-none select-none">
+            <i class="fas fa-mosque"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
             <div class="flex items-center gap-4 text-center md:text-right">
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-0.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded-full text-xs font-black mb-1">
+                        <i class="fas fa-quran"></i>
                         <span>مادة القرآن الكريم وتفسيره</span>
                     </div>
                     <h1 class="text-2xl md:text-3xl font-black tracking-tight">كشف درجات التقييم (متوسط المحاولات المدخلة لكل فرع)</h1>
@@ -259,7 +396,7 @@
         </div>
 
         <div class="space-y-6">
-            <div id="activeSectionHeaderInfo" class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl flex items-center justify-between text-xs font-black shadow-md">
+            <div id="activeSectionHeaderInfo" class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl flex items-center justify-between text-xs font-black shadow-md border-r-4 border-amber-400">
                 <span id="activeSectionTitleText" class="flex items-center gap-2"><i class="fas fa-layer-group text-amber-400"></i> القسم النشط</span>
                 <span id="activeSectionBadgeText" class="bg-amber-400/20 text-amber-300 px-3 py-1 rounded-lg border border-amber-400/30">متوسط المحاولات المدخلة حسب الدرجة العظمى لكل فرع</span>
             </div>
@@ -709,12 +846,47 @@
         let customClasses = ['1/1', '1/2', '2/1', '2/2', '3/1', '3/2'];
         let activeChartInstance = null;
         let activeMainSectionIndex = 0;
+        let currentTheme = 'default';
 
-        // دالة توحيد الحروف العربية للترتيب الهجائي الدقيق (أ إ آ -> ا ، ة -> هـ ، ى -> ي)
+        // إدارة وتغيير الثيمات الإسلامية
+        function changeTheme(themeName) {
+            currentTheme = themeName;
+            const html = document.documentElement;
+            html.className = ''; 
+
+            if (themeName === 'andalusian') {
+                html.classList.add('theme-andalusian');
+                document.getElementById('currentThemeLabel').innerText = 'الأندلسي الملكي';
+            } else if (themeName === 'emerald') {
+                html.classList.add('theme-emerald');
+                document.getElementById('currentThemeLabel').innerText = 'الزمردي الإسلامي';
+            } else if (themeName === 'gold') {
+                html.classList.add('theme-gold');
+                document.getElementById('currentThemeLabel').innerText = 'الذهبي الأرابيسك';
+            } else {
+                html.classList.add('theme-default');
+                document.getElementById('currentThemeLabel').innerText = 'الكلاسيكي الأزرق';
+            }
+
+            // تحديث علامات الاختيار
+            ['default', 'andalusian', 'emerald', 'gold'].forEach(t => {
+                const el = document.getElementById(`check_${t}`);
+                if (el) {
+                    if (t === themeName) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            localStorage.setItem('selected_theme', themeName);
+            saveAllToCloud();
+            showToast(`تم تطبيق مظهر (${document.getElementById('currentThemeLabel').innerText}) بنجاح! 🕌`, 'success');
+        }
+
+        // دالة توحيد الحروف العربية للترتيب الهجائي الدقيق
         function normalizeArabicForSort(str) {
             return (str || '')
                 .trim()
-                .replace(/[\u064B-\u065F\u0670]/g, '') // إزالة التشكيل
+                .replace(/[\u064B-\u065F\u0670]/g, '') 
                 .replace(/[أإآٱ]/g, 'ا')
                 .replace(/ى/g, 'ي')
                 .replace(/ة/g, 'ه')
@@ -1204,7 +1376,6 @@
                 if (labelEl) labelEl.textContent = 'الصوت مكتوم';
             }
         }
-        // ==========================================
 
         // إعدادات التحكم في أوقات دخول الطلاب والإيقاف
         let accessSettings = {
@@ -1336,6 +1507,10 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            // استرجاع الثيم المخزن
+            const savedTheme = localStorage.getItem('selected_theme') || 'default';
+            changeTheme(savedTheme);
+
             updateLiveFloatingClock();
             setInterval(updateLiveFloatingClock, 1000);
             initDraggableFloatingClock();
@@ -1381,6 +1556,9 @@
                     if (data.sectionsConfig && data.sectionsConfig.length > 0) twoRowsSectionsConfig = data.sectionsConfig;
                     if (data.accessSettings) {
                         accessSettings = Object.assign({}, accessSettings, data.accessSettings);
+                    }
+                    if (data.currentTheme && !localStorage.getItem('selected_theme')) {
+                        changeTheme(data.currentTheme);
                     }
                     
                     populateClassOptions();
@@ -2383,7 +2561,7 @@
 
         function toggleDropdown(dropdownId, event) {
             event.stopPropagation();
-            const dropdowns = ['studentsDropdown', 'settingsDropdown', 'deleteDropdown', 'reportsDropdown'];
+            const dropdowns = ['studentsDropdown', 'settingsDropdown', 'deleteDropdown', 'reportsDropdown', 'themeDropdown'];
             dropdowns.forEach(id => {
                 const el = document.getElementById(id);
                 if (id === dropdownId) {
@@ -2395,9 +2573,10 @@
         }
 
         function closeAllDropdowns(event) {
-            const dropdowns = ['studentsDropdown', 'settingsDropdown', 'deleteDropdown', 'reportsDropdown'];
+            const dropdowns = ['studentsDropdown', 'settingsDropdown', 'deleteDropdown', 'reportsDropdown', 'themeDropdown'];
             dropdowns.forEach(id => {
-                document.getElementById(id).classList.add('hidden');
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
             });
             const resList = document.getElementById('searchResultsList');
             if (resList) resList.classList.add('hidden');
@@ -2551,10 +2730,10 @@
                 let currentSecSum = totals.sectionTotals[activeMainSectionIndex] || 0;
 
                 cardsHTML += `
-                    <div class="bg-white rounded-3xl p-6 shadow-custom border-2 border-slate-200/85 transition-all hover:border-blue-300 hover:shadow-xl space-y-5 my-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-custom border-2 border-slate-200/85 transition-all hover:border-amber-400 hover:shadow-xl space-y-5 my-6 relative overflow-hidden">
                         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                             <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 bg-blue-900 text-amber-300 rounded-2xl flex items-center justify-center font-black text-sm shadow-inner border border-blue-800">
+                                <div class="w-12 h-12 bg-slate-900 text-amber-300 rounded-2xl flex items-center justify-center font-black text-sm shadow-inner border border-amber-400/40">
                                     ${idx + 1}
                                 </div>
                                 <div>
@@ -2977,9 +3156,10 @@
                     classes: customClasses,
                     sectionsConfig: twoRowsSectionsConfig,
                     accessSettings: accessSettings,
+                    currentTheme: currentTheme,
                     updatedAt: new Date().toLocaleString('ar-SA')
                 });
-                showToast("تم حفظ صفوف الأقسام والدرجات وإعدادات الدخول بالسحابة بنجاح! 💾", "success");
+                showToast("تم حفظ صفوف الأقسام والدرجات وإعدادات الدخول والثيم بالسحابة بنجاح! 💾", "success");
             } catch(e) {
                 console.error("Cloud save error:", e);
                 showToast("تعذرت المزامنة بالسحابة.", "error");
